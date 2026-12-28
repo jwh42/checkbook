@@ -74,7 +74,7 @@ internal static class ModelReader {
 
 		// Converts content of a TextBuffer into a category type
 		private static CategoryType GetCategoryType(TextBuffer type) {
-				  if(type.Equals("expence")) return CategoryType.Expence;
+			     if(type.Equals("expence")) return CategoryType.Expence;
 			else if(type.Equals("income"))  return CategoryType.Income;
 			else                            return CategoryType.Special;
 		}
@@ -128,12 +128,12 @@ internal static class ModelReader {
 			TextBuffer fileName = new TextBuffer();
 			DateTime now = DateTime.LocalDate;
 			int thisYear = now.Year;
-			int fileYear = thisYear;
+			int fileYear = thisYear+1;
 
 			// count backwards through years
 			// until a file does not exist
 			for(;;) {
-				
+
 				// get name of current file
 				fileName.Append("records_");
 				fileName.Append(fileYear);
