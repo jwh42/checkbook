@@ -261,7 +261,8 @@ private void PopulateVisibleTransactions() {
 	
 	string searchString = mSearchInput.Text;
 	double searchAmount;
-	
+
+	// sets searchAmount to 0.0 if string is not a number
 	Double.TryParse(searchString, out searchAmount);
 
 	filter.MinDate = mMinDateView.SelectedValue;
@@ -334,7 +335,7 @@ private static bool InDateRange(TransactionModel t, DateTime min, DateTime max) 
 // Determins whether @p(s) contains @p(find)
 private static bool MatchesSearch(TransactionModel t, inout FilterCriteria f) {
 	return (
-		(f.SearchAmount == Math.Abs(t.Amount)) ||
+		(f.SearchAmount > 0 && f.SearchAmount == Math.Abs(t.Amount)) ||
 		(f.SearchString == null) ||
 		(f.SearchString.Length == 0) ||
 		(t.Description != null && t.Description.IndexOf(f.SearchString, 0, true) >= 0) ||
