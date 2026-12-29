@@ -1,11 +1,8 @@
 @ECHO off
 
-FOR /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') DO SET datetime=%%I
-SET "YYYY=%datetime:~0,4%"
-SET "MM=%datetime:~4,2%"
-SET "DD=%datetime:~6,2%"
-SET "FILEDATE=%YYYY%-%MM%-%DD%"
+FOR /f %%I in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd'"') do set "FILEDATE=%%I"
 
-zip -0 -r intermediate-c.ark.zip . -i *.c
-zip -9 imed\%FILEDATE%-intermediate-c.zip intermediate-c.ark.zip
-DEL intermediate-c.ark.zip
+zip -0 -r intc.ark.zip . -i *.c
+zip -9 intc\%FILEDATE%-intc.zip intc.ark.zip
+
+DEL intc.ark.zip
